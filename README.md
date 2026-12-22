@@ -30,4 +30,4 @@ python render.py pick
 
 三个 demo 共用 [渲染配置](showcase/render.toml)。`reference` 指定实体机械臂收到的反馈，`orange` 指定哪些轨迹用橙色显示。
 
-[项目报告](REPORT.md)
+[项目报告 (中文)](REPORT.md) / [Project Report (English)](REPORT_en.md)
