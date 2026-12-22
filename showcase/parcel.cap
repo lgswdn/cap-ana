@@ -1,0 +1,34 @@
+belt_x = 0.425
+blade_half = 0.008
+gap = 0.02
+lane_y = 0.25
+sweep_z = 0.24
+clear_z = 0.36
+home = [0.35, 0, 0.35]
+small = 0.09
+large = 0.14
+batch_size = 2
+
+for i in range(batch_size):
+    if feedback("wide"):
+        width = large
+    else:
+        width = small
+
+    if feedback("east"):
+        side = 1
+    else:
+        side = -1
+
+    reach = width / 2 + blade_half
+    start = -side * (reach + gap)
+    end = side * (lane_y - reach)
+
+    ready = [belt_x, start, sweep_z]
+    push = [belt_x, end, sweep_z]
+    exit_pt = [belt_x, end, clear_z]
+
+    move_eef(ready)
+    move_eef(push)
+    move_eef(exit_pt)
+move_eef(home)

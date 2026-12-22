@@ -1,0 +1,22 @@
+home = [0.35, 0.0, 0.35]
+
+dy = sensor(-0.025, 0.025)
+if feedback("left"):
+    bin_y = 0.10
+else:
+    bin_y = -0.10
+
+above = [0.40, dy, 0.35]
+pick = [0.40, dy, 0.23]
+drop_above = [0.36, bin_y, 0.35]
+drop = [0.36, bin_y, 0.24]
+
+move_eef(above)
+move_eef(pick)
+close_gripper()
+move_eef(above)
+move_eef(drop_above)
+move_eef(drop)
+open_gripper()
+move_eef(drop_above)
+move_eef(home)

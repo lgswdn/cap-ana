@@ -1,0 +1,13 @@
+[retry]
+output = "grasp_retry"
+reference = { grasp = [false, false, false, true], left = [true, false, true] }
+orange = { grasp = true }
+
+[parcel]
+scene = "conveyor"
+reference = { wide = [true, false], east = [true, false] }
+orange = { east = false }
+
+[pick]
+reference = { left = [true] }
+orange = { left = false }

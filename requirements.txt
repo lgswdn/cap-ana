@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy==1.17.1
+mujoco==4.1.0
+Pillow==13.0.0
+bpy==4.5.3
+scikit-image==0.26.0
+opencv-python-headless==4.10.0.84

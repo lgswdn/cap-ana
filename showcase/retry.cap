@@ -1,0 +1,30 @@
+home = [0.35, 0, 0.35]
+drop_zone = [0.32, 0.24, 0.31]
+pick_x = 0.39
+pick_z = 0.22
+hover_z = 0.34
+max_tries = 4
+
+y = 0
+step = 0.04
+for i in range(max_tries):
+    grasp = [pick_x, y, pick_z]
+    above = [pick_x, y, hover_z]
+    move_eef(above)
+    move_eef(grasp)
+    close_gripper()
+    if feedback("grasp"):
+        move_eef(above)
+        move_eef(drop_zone)
+        open_gripper()
+        break
+    open_gripper()
+    move_eef(above)
+    if i + 1 >= max_tries:
+        break
+    if feedback("left"):
+        y = y + step
+    else:
+        y = y - step
+    step = step / 2
+move_eef(home)
